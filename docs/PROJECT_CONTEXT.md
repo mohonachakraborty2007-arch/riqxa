@@ -1,0 +1,73 @@
+# RIQXA - Project Context
+
+> One-page source of truth. Paste this at the start of any AI chat about the project. Update it when a decision changes.
+
+## Goal
+RIQXA is a browser-based AI voice agent for an appointment-based business. A visitor can ask questions by voice or text and book an appointment from real open slots. The business owner gets an admin dashboard with a searchable record and an AI summary of every conversation.
+
+**Core promise:** it sounds like a helpful support person, never invents availability, and always leaves a clear record.
+
+## Constraints
+- Solo build, 7 to 10 days (started 2026-11-15)
+- Budget: INR 0 (free tiers only)
+- Secrets only in `.env` files, never in Git or the frontend bundle
+- Demo target: desktop Chrome, deployed over HTTPS
+- Fictional business only: BrightPath Consulting (3 services, opening hours and 10 FAQs live in `backend/app/business_profile.json`)
+
+## Stack
+| Layer | Choice |
+|---|---|
+| Frontend | Next.js (App Router) + React + TypeScript, Tailwind CSS, Recharts, pnpm |
+| Backend | Python 3.13 (or 3.12) + FastAPI + Uvicorn, slowapi, pytest |
+| LLM | Gemini API (AI Studio free tier) via google-genai; model name in env |
+| Speech | Browser Web Speech API (STT) and SpeechSynthesis (TTS) |
+| Database / Auth | Supabase Postgres, Supabase Auth (admin only) |
+| Hosting | Vercel (frontend), Render free web service (backend) |
+| Tools | Git + GitHub, VS Code/Antigravity, Postman |
+
+## MVP scope (Must)
+- F1 Capture speech, show live transcript, speak AI replies
+- F2 Text input fallback with identical behaviour
+- F3 LLM answers FAQs from the business profile and keeps conversation context
+- F4 Show open slots from the DB, collect name and contact, book, confirm only after DB success
+- F5 Store all conversations and messages; restore after refresh
+- F6 AI summary and outcome on conversation end
+- F7 Admin login, KPI cards, line chart, recent conversations, appointments list
+- F8 Consent gate and privacy page
+
+Should: F9 top-topics bar chart. Could: F10 dark theme toggle.
+
+## Cut list (NOT in this build)
+RAG, CRM or email integration, multilingual voice, real phone calls, human handoff, sentiment analysis, real-time analytics, appointment cancel/reschedule, admin editing of the business profile, waveform from real audio, testimonials and pricing pages.
+
+## Architecture rules
+1. The browser never talks to Gemini or the database tables. Only the FastAPI backend holds the Gemini key and the Supabase service key.
+2. The frontend uses Supabase only for admin login (public anon key).
+3. Slots come only from the database. A booking is confirmed only after the DB function succeeds, and the booking card is built from the backend's booking object, never from Gemini's text.
+4. Booking is one Postgres function with a row lock, plus a unique constraint on the slot.
+5. Row Level Security is on with no public policies.
+6. Errors use one shape: `{"error": {"code": "...", "message": "..."}}`.
+
+## Working decisions (confirm or change)
+- Anonymous visitors get a signed session token (HMAC with `SESSION_SECRET`) tied to a conversation UUID
+- Conversation ends via an End button, a 2-minute idle timeout, or `sendBeacon` on tab close (token in body for that endpoint; idempotent)
+- Outcome enum: `active`, `booked`, `resolved`, `unresolved` (booked wins)
+- Summary topic enum: hours, pricing, booking, location, other
+- Speech recognition language: en-IN
+- Mic stops while the AI is speaking
+
+## Environment variables (names only)
+- Backend: `GEMINI_API_KEY`, `GEMINI_MODEL`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `ADMIN_EMAILS`, `ALLOWED_ORIGINS`, `SESSION_SECRET`
+- Frontend: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+## Pages
+`/` landing, `/demo` voice demo, `/privacy`, `/admin/login`, `/admin`, `/admin/conversations`, `/admin/conversations/[id]`, `/admin/appointments`
+
+## Design (short)
+Mauve and rose palette via CSS variables, light theme first. Headings in Plus Jakarta Sans, body in Inter. Lucide icons. Contrast at least 4.5:1: check the gradient and dark-theme text before use. Animated bars are the signature element (listening vs speaking).
+
+## Phases
+0 Scope lock and accounts, 1 Environment and Git, 2 Backend skeleton, 3 Database, 4 Frontend skeleton and API client, 5 LLM chat, 6 Booking tools, 7 Voice, 8 Summary and admin auth, 9 Dashboard, 10 Polish and tests, 11 Deploy.
+
+## Current status
+Phase 1 in progress (repo and `.gitignore`).
