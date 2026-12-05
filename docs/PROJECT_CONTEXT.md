@@ -73,3 +73,4 @@ Mauve and rose palette via CSS variables, light theme first. Headings in Plus Ja
 Phase 1 in progress (repo and `.gitignore`).
 Phase 2 complete (backend and frontend run and connect). Next: Phase 3 (database).
 Phase 3 complete (schema, seed, GET /api/slots). Next: Phase 4 (design system and frontend skeleton).
+Phase 4 complete (tokens, fonts, ui components, /styleguide). Next: Phase 5 (LLM chat). Delete /styleguide before deploy.
