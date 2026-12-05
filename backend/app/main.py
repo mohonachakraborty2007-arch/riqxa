@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.errors import register_error_handlers
+from app.routers import slots
 
 app = FastAPI(title="RIQXA API")
 
@@ -14,6 +15,7 @@ app.add_middleware(
 )
 
 register_error_handlers(app)
+app.include_router(slots.router)
 
 
 @app.get("/health")
