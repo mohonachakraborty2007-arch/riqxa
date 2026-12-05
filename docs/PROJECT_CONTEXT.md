@@ -75,3 +75,4 @@ Phase 2 complete (backend and frontend run and connect). Next: Phase 3 (database
 Phase 3 complete (schema, seed, GET /api/slots). Next: Phase 4 (design system and frontend skeleton).
 Phase 4 complete (tokens, fonts, ui components, /styleguide). Next: Phase 5 (LLM chat). Delete /styleguide before deploy.
 Phase 5 complete (conversation API, Gemini replies, token auth, rate limits). Next: Phase 6 (booking tools).
+Phase 6 complete (slot and booking tools, one booking per conversation, race test). Next: Phase 7 (voice).
