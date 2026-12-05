@@ -1,20 +1,37 @@
-# secrets
+# Environment & secrets (keep .env.example)
 .env
 .env.*
 !.env.example
 
-# python
+# Python / FastAPI (venv)
 .venv/
+venv/
+env/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
 
-# node / next
+# Node.js / Next.js / pnpm
 node_modules/
+.pnpm-store/
 .next/
 out/
+.vercel/
+*.tsbuildinfo
+pnpm-debug.log*
+npm-debug.log*
 
-# os / editor
+# OS / Editor / Logs
 .DS_Store
 Thumbs.db
 .vscode/
+.idea/
+*.log
