@@ -32,9 +32,20 @@ class ChatMessage(BaseModel):
     created_at: datetime
 
 
+class Booking(BaseModel):
+    """Built only from the database's answer, never from the model's text."""
+
+    appointment_id: str
+    service: str
+    starts_at: datetime
+    ends_at: datetime
+    customer_name: str
+    when: str  # for example: Monday 7 December, 10:00 AM IST
+
+
 class ChatReply(BaseModel):
     reply: str
-    booking: dict | None = None  # filled in by Phase 6
+    booking: Booking | None = None
 
 
 class ConversationOut(BaseModel):

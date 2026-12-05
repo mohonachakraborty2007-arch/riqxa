@@ -72,10 +72,11 @@ def send_message(request: Request, body: MessageIn, conversation: dict = Depends
         .data
     )
 
-    reply = llm.generate_reply(history)
+    result = llm.generate_reply(history, cid, already_booked=conversation.get("outcome") == "booked")
 
-    db.table("messages").insert({"conversation_id": cid, "role": "assistant", "content": reply}).execute()
-    return ChatReply(reply=reply)
+    db.table("messages").insert({"conversation_id": cid, "role": "assistant", "content": result.reply}).execute()
+    # booking is not None only when the database function really created the appointment
+    return ChatReply(reply=result.reply, booking=result.booking)
 
 
 @router.get("/conversations/{conversation_id}", response_model=ConversationOut)

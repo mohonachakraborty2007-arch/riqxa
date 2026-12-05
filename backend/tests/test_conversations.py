@@ -82,7 +82,9 @@ def db(monkeypatch):
     monkeypatch.setattr("app.routers.conversations.get_db", lambda: fake)
     monkeypatch.setattr("app.auth.get_db", lambda: fake)
     monkeypatch.setattr(settings, "session_secret", "test-secret")
-    monkeypatch.setattr(llm, "generate_reply", lambda history: "We open at ten.")
+    monkeypatch.setattr(
+        llm, "generate_reply", lambda history, conversation_id, already_booked=False: llm.ChatResult("We open at ten.", None)
+    )
     limiter.reset()
     return fake
 
@@ -179,7 +181,7 @@ def test_message_cap_is_enforced(db):
 
 
 def test_llm_failure_returns_friendly_message(db, monkeypatch):
-    def boom(history):
+    def boom(history, conversation_id, already_booked=False):
         raise AppError(502, "LLM_ERROR", llm.FRIENDLY_ERROR)
 
     monkeypatch.setattr(llm, "generate_reply", boom)
@@ -187,3 +189,45 @@ def test_llm_failure_returns_friendly_message(db, monkeypatch):
     r = client.post(f"/api/conversations/{cid}/messages", json={"content": "Hello"}, headers=headers)
     assert r.status_code == 502
     assert r.json()["error"]["message"] == llm.FRIENDLY_ERROR
+
+
+def test_reply_has_no_booking_unless_the_llm_layer_returns_one(db):
+    cid, headers = start()
+    r = client.post(f"/api/conversations/{cid}/messages", json={"content": "Hello"}, headers=headers)
+    assert r.status_code == 200
+    assert r.json()["booking"] is None
+
+
+def test_booking_from_the_llm_layer_is_returned_to_the_browser(db, monkeypatch):
+    booking = {
+        "appointment_id": "appt-1",
+        "service": "Initial Consultation",
+        "starts_at": "2026-12-07T04:30:00+00:00",
+        "ends_at": "2026-12-07T05:00:00+00:00",
+        "customer_name": "Asha Rao",
+        "when": "Monday 7 December, 10:00 AM IST",
+    }
+    monkeypatch.setattr(
+        llm, "generate_reply", lambda history, conversation_id, already_booked=False: llm.ChatResult("Booked.", booking)
+    )
+    cid, headers = start()
+    r = client.post(f"/api/conversations/{cid}/messages", json={"content": "Book it"}, headers=headers)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["booking"]["appointment_id"] == "appt-1"
+    assert body["booking"]["when"] == "Monday 7 December, 10:00 AM IST"
+    assert "contact" not in body["booking"]
+
+
+def test_the_conversation_id_and_booked_state_are_passed_to_the_llm_layer(db, monkeypatch):
+    seen = {}
+
+    def spy(history, conversation_id, already_booked=False):
+        seen["cid"], seen["already_booked"] = conversation_id, already_booked
+        return llm.ChatResult("Ok.", None)
+
+    monkeypatch.setattr(llm, "generate_reply", spy)
+    cid, headers = start()
+    db.store["conversations"][0]["outcome"] = "booked"
+    client.post(f"/api/conversations/{cid}/messages", json={"content": "Thanks"}, headers=headers)
+    assert seen == {"cid": cid, "already_booked": True}
