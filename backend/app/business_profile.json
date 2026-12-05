@@ -1,0 +1,69 @@
+{
+  "business_name": "BrightPath Consulting",
+  "about": "BrightPath Consulting is a fictional small-business advisory firm used for this demo.",
+  "hours": "Monday to Friday, 10:00 to 17:00 India time (IST). Closed on weekends.",
+  "location": "Online only, by video call.",
+  "contact_email": "hello@brightpath.example",
+  "services": [
+    {
+      "name": "Initial Consultation",
+      "duration_minutes": 30,
+      "price": "Free",
+      "description": "An introductory call to understand your business goals."
+    },
+    {
+      "name": "Strategy Session",
+      "duration_minutes": 60,
+      "price": "2,500 rupees",
+      "description": "A working session to build a practical growth plan."
+    },
+    {
+      "name": "Quarterly Review",
+      "duration_minutes": 45,
+      "price": "1,500 rupees",
+      "description": "A review of progress and next steps for existing clients."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What services do you offer?",
+      "a": "We offer an Initial Consultation, a Strategy Session and a Quarterly Review."
+    },
+    {
+      "q": "What are your opening hours?",
+      "a": "We are open Monday to Friday, 10:00 to 17:00 India time. We are closed on weekends."
+    },
+    {
+      "q": "How much does it cost?",
+      "a": "The Initial Consultation is free. A Strategy Session is 2,500 rupees and a Quarterly Review is 1,500 rupees."
+    },
+    {
+      "q": "Where are you located?",
+      "a": "We work online only, by video call."
+    },
+    {
+      "q": "How long is each session?",
+      "a": "An Initial Consultation is 30 minutes, a Strategy Session is 60 minutes and a Quarterly Review is 45 minutes."
+    },
+    {
+      "q": "How do I book an appointment?",
+      "a": "Booking happens in this conversation, by choosing from the open time slots."
+    },
+    {
+      "q": "Can I cancel or reschedule?",
+      "a": "This demo cannot cancel or reschedule. Please email hello@brightpath.example."
+    },
+    {
+      "q": "What should I prepare for a session?",
+      "a": "Bring a short description of your business and the one goal you most want to work on."
+    },
+    {
+      "q": "Do you work with small businesses?",
+      "a": "Yes. Small and early-stage businesses are our main focus."
+    },
+    {
+      "q": "Is this a real business?",
+      "a": "No. BrightPath Consulting is a fictional business for a demo, so please use only made-up personal details."
+    }
+  ]
+}

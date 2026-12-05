@@ -3,6 +3,7 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from slowapi.errors import RateLimitExceeded
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 logger = logging.getLogger("riqxa")
@@ -24,6 +25,13 @@ def register_error_handlers(app: FastAPI) -> None:
     async def app_error(_: Request, exc: AppError):
         return JSONResponse(status_code=exc.status_code, content=_body(exc.code, exc.message))
 
+    @app.exception_handler(RateLimitExceeded)
+    async def rate_limited(_: Request, exc: RateLimitExceeded):
+        return JSONResponse(
+            status_code=429,
+            content=_body("RATE_LIMITED", "Too many requests. Please wait a moment and try again."),
+        )
+
     @app.exception_handler(StarletteHTTPException)
     async def http_error(_: Request, exc: StarletteHTTPException):
         code = "NOT_FOUND" if exc.status_code == 404 else "HTTP_ERROR"
@@ -36,4 +44,7 @@ def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(Exception)
     async def unhandled(_: Request, exc: Exception):
         logger.exception("Unhandled error")
-        return JSONResponse(status_code=500, content=_body("SERVER_ERROR", "Something went wrong. Please try again."))
+        return JSONResponse(
+            status_code=500,
+            content=_body("SERVER_ERROR", "Something went wrong. Please try again."),
+        )

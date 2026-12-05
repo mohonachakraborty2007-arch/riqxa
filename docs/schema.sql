@@ -28,7 +28,8 @@ create table conversations (
     check (outcome in ('active', 'booked', 'resolved', 'unresolved')),
   topic text check (topic in ('hours', 'pricing', 'booking', 'location', 'other')),
   summary text,
-  customer_name text
+   customer_name text,
+  session_token_hash text
 );
 
 create table messages (
