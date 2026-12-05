@@ -69,14 +69,23 @@ Copy `.env.example` to `.env` (and never commit `.env` files).
 
 ## Run locally
 
-Run the backend and frontend in separate terminals once both apps are initialized:
+Backend (terminal 1):
 
-```bash
-# Terminal 1: Backend (from backend/ with .venv active)
-uvicorn app.main:app --reload
+    cd backend
+    py -3.13 -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    Copy-Item .env.example .env
+    uvicorn app.main:app --reload --port 8000
 
-# Terminal 2: Frontend (from frontend/)
-pnpm dev
+Frontend (terminal 2):
+
+    cd frontend
+    pnpm install
+    Copy-Item .env.example .env.local
+    pnpm dev
+
+Open http://localhost:3000. The home page should show "Backend: online".
 ```
 
 ## Deploy
