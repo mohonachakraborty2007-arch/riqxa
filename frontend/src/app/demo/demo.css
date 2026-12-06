@@ -1,0 +1,86 @@
+/* Voice demo: CSS-only waveform bars and the mic pulse. No real audio is analysed. */
+
+.wave {
+  --bar: var(--line);
+  display: flex;
+  height: 4.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.wave > span {
+  display: block;
+  width: 5px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--bar);
+  transform-origin: center;
+  /* resting shape: a small, slightly varied bar */
+  transform: scaleY(calc(0.14 + var(--v) * 0.03));
+}
+
+.wave[data-state="listening"] { --bar: var(--primary); }
+.wave[data-state="speaking"] { --bar: var(--accent); }
+.wave[data-state="thinking"] { --bar: var(--secondary); }
+.wave[data-state="error"] { --bar: var(--danger); }
+
+/* Listening: lively, uneven bouncing */
+.wave[data-state="listening"] > span {
+  animation: wave-bounce calc(0.55s + var(--v) * 0.12s) ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.07s);
+}
+
+/* Speaking: a smooth wave travelling across the bars */
+.wave[data-state="speaking"] > span {
+  animation: wave-travel 1.3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.09s);
+}
+
+/* Thinking: all bars breathe together */
+.wave[data-state="thinking"] > span {
+  transform: scaleY(0.35);
+  animation: wave-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes wave-bounce {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes wave-travel {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(0.85); }
+}
+
+@keyframes wave-pulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(0.3); }
+  50% { opacity: 1; transform: scaleY(0.5); }
+}
+
+/* Mic button: a soft ring while listening */
+.mic-listening::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+  border: 2px solid var(--danger);
+  animation: mic-ring 1.4s ease-out infinite;
+}
+
+@keyframes mic-ring {
+  from { opacity: 0.8; transform: scale(0.95); }
+  to { opacity: 0; transform: scale(1.25); }
+}
+
+/* Reduced motion: no animation, but each state still looks different */
+@media (prefers-reduced-motion: reduce) {
+  .wave > span,
+  .mic-listening::after {
+    animation: none !important;
+  }
+  .wave[data-state="listening"] > span { transform: scaleY(calc(0.4 + var(--v) * 0.12)); }
+  .wave[data-state="speaking"] > span { transform: scaleY(calc(0.3 + var(--v) * 0.1)); }
+  .wave[data-state="thinking"] > span { transform: scaleY(0.35); opacity: 0.7; }
+  .mic-listening::after { opacity: 0.6; transform: none; }
+}

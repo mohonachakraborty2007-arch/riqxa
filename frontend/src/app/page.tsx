@@ -1,21 +1,21 @@
-"use client";
+import Link from "next/link";
 
-import { useEffect, useState } from "react";
-import { getHealth } from "@/lib/api";
-
-type Status = "checking" | "online" | "offline";
-
-export default function Home() {
-  const [status, setStatus] = useState<Status>("checking");
-
-  useEffect(() => {
-    getHealth().then((ok) => setStatus(ok ? "online" : "offline"));
-  }, []);
-
+export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-2">
-      <h1 className="text-3xl font-semibold">RIQXA</h1>
-      <p aria-live="polite">Backend: {status}</p>
+    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center gap-6 px-4 text-center">
+      <h1 className="font-heading text-4xl font-semibold text-fg">RIQXA</h1>
+      <p className="text-lg text-muted">
+        An AI voice receptionist. Ask questions, hear answers and book an appointment, all in your browser.
+      </p>
+      <Link
+        href="/demo"
+        className="inline-flex h-12 items-center justify-center rounded-control bg-primary px-6 font-medium text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+      >
+        Try the voice demo
+      </Link>
+      <Link href="/privacy" className="text-sm text-link underline">
+        Privacy note
+      </Link>
     </main>
   );
 }
