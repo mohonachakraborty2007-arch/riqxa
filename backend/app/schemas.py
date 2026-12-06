@@ -54,3 +54,81 @@ class ConversationOut(BaseModel):
     outcome: str
     created_at: datetime
     messages: list[ChatMessage]
+
+
+# ---------- end of conversation ----------
+
+
+class EndOut(BaseModel):
+    outcome: str
+    summary: str
+    topic: str
+    customer_name: str
+    duration_seconds: int
+
+
+# ---------- admin ----------
+
+
+class AdminConversationItem(BaseModel):
+    id: str
+    mode: str
+    outcome: str
+    summary: str | None = None
+    topic: str | None = None
+    customer_name: str | None = None
+    duration_seconds: int | None = None
+    created_at: datetime
+    ended_at: datetime | None = None
+
+
+class AdminConversationList(BaseModel):
+    items: list[AdminConversationItem]
+    total: int
+    limit: int
+    offset: int
+
+
+class AdminAppointment(BaseModel):
+    id: str
+    conversation_id: str | None = None
+    customer_name: str
+    contact: str | None = None
+    service: str | None = None
+    starts_at: datetime | None = None
+    ends_at: datetime | None = None
+    created_at: datetime | None = None
+
+
+class AdminAppointmentList(BaseModel):
+    items: list[AdminAppointment]
+    total: int
+    limit: int
+    offset: int
+
+
+class AdminConversationDetail(AdminConversationItem):
+    messages: list[ChatMessage]
+    appointments: list[AdminAppointment]
+
+
+class DayCount(BaseModel):
+    date: str  # YYYY-MM-DD, India time
+    count: int
+
+
+class TopicCount(BaseModel):
+    topic: str
+    count: int
+
+
+class AdminStats(BaseModel):
+    total_conversations: int
+    active: int
+    resolved: int
+    unresolved: int
+    booked: int
+    appointments_booked: int
+    average_duration_seconds: int | None
+    conversations_per_day: list[DayCount]
+    top_topics: list[TopicCount]

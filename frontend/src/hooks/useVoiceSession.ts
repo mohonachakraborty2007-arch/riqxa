@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ApiError,
   createConversation,
+  endConversation as endConversationOnServer,
   getConversation,
   getHealth,
   getSlots,
@@ -366,7 +367,10 @@ export function useVoiceSession() {
   }, [cancelSpeech, resumeAfterSpeech]);
 
   const endConversation = useCallback(() => {
+    const session = sessionRef.current;
     leaveSession("ended", null);
+    // Fire and forget: the server saves the summary. The visitor does not wait for it.
+    if (session) void endConversationOnServer(session).catch(() => {});
   }, [leaveSession]);
 
   const newConversation = useCallback(() => {

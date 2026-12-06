@@ -98,6 +98,15 @@ export function sendMessage(session: Session, content: string): Promise<ChatRepl
   });
 }
 
+/** Tells the server the conversation is over so it can save a summary. The visitor never sees it. */
+export function endConversation(session: Session): Promise<unknown> {
+  return request<unknown>(`/api/conversations/${session.id}/end`, {
+    method: "POST",
+    token: session.token,
+    timeoutMs: 30_000,
+  });
+}
+
 export function getConversation(session: Session): Promise<ConversationDetail> {
   return request<ConversationDetail>(`/api/conversations/${session.id}`, { token: session.token });
 }
