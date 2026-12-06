@@ -76,3 +76,22 @@ Phase 3 complete (schema, seed, GET /api/slots). Next: Phase 4 (design system an
 Phase 4 complete (tokens, fonts, ui components, /styleguide). Next: Phase 5 (LLM chat). Delete /styleguide before deploy.
 Phase 5 complete (conversation API, Gemini replies, token auth, rate limits). Next: Phase 6 (booking tools).
 Phase 6 complete (slot and booking tools, one booking per conversation, race test). Next: Phase 7 (voice).
+Status: Phases 0-8 complete. Next: Phase 9 (admin dashboard UI).
+## Phase 7-8 facts (as built)
+- Voice demo is at /demo (Next.js). Voice works in desktop Chrome and Edge on localhost or https. Brave and Firefox use typed mode.
+- Browser flow: consent -> POST /api/conversations -> messages -> POST /api/conversations/{id}/end.
+- Conversation id and session token are kept in localStorage (key riqxa.session). The token is sent as X-Session-Token.
+- End saves ended_at, summary, outcome, topic, customer_name and duration_seconds. Gemini is called once per conversation, only on End.
+- If Gemini fails or returns invalid JSON, the conversation is saved as outcome "unresolved" with a fallback summary.
+- If an appointment exists in the database, outcome is always "booked".
+- Outcomes: active, booked, resolved, unresolved. Topics allowed by the database: hours, pricing, booking, location, other.
+- Admin API (needs Authorization: Bearer <Supabase access token> and the email in ADMIN_EMAILS):
+  GET /api/admin/stats, /api/admin/conversations (status, limit, offset), /api/admin/conversations/{id}, /api/admin/appointments.
+  Errors: 401 MISSING_TOKEN or INVALID_TOKEN, 403 NOT_ADMIN, 503 AUTH_UNAVAILABLE.
+- Stats use the latest 1000 conversations.
+- Supabase Auth admin user is created by hand in the dashboard (no sign-up page).
+- Migrations: database/phase8.sql adds the summary columns.
+- Tests: 99 passed, 1 skipped.
+
+## Deferred to Phase 10 (polish)
+- Landing page, own UI components, animated gradient background (added but not showing), dark theme, clearer "waking up the server" notice.
