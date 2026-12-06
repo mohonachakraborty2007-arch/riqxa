@@ -95,3 +95,18 @@ Status: Phases 0-8 complete. Next: Phase 9 (admin dashboard UI).
 
 ## Deferred to Phase 10 (polish)
 - Landing page, own UI components, animated gradient background (added but not showing), dark theme, clearer "waking up the server" notice.
+Status: Phases 0-9 complete. Next: Phase 10 (polish, testing, security).
+- Clearer wording for the "waking up the server" notice (it shows after 4 seconds even when only Gemini is slow).
+- Optional: auto-end stale conversations so the duration stat stays realistic.
+
+## Phase 9 facts (as built)
+- Admin pages live under /admin: /admin/login, /admin (dashboard), /admin/conversations, /admin/conversations/[id], /admin/appointments.
+- Sign-in uses Supabase Auth (email and password) in the browser with the public anon key only. The service key is never in the frontend.
+- frontend/.env.local needs NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and NEXT_PUBLIC_API_URL. Restart pnpm dev after changing it.
+- Every admin request sends Authorization: Bearer <access token>. The backend verifies it and checks ADMIN_EMAILS. The browser redirect is only for convenience.
+- 401 signs the user out. 403 shows "This account is not an admin". Network errors show a "server may be waking up" message with Retry.
+- The dashboard has 4 stat cards, a conversations-per-day line chart and a top-topics bar chart (Recharts). Each chart has a hidden table for screen readers. Empty states and skeletons are handled.
+- Conversations list: filter by outcome, 10 per page. Detail page shows summary, appointment and full transcript.
+- Files: src/lib/supabase.ts, adminApi.ts, adminTypes.ts, format.ts; src/hooks/useAdminSession.ts, useAdminQuery.ts; src/components/admin/*; src/app/admin/*.
+- Average duration counts creation to End, so conversations left open for hours inflate it.
+- Admin user is created by hand in Supabase (Authentication, Users). No sign-up page.
