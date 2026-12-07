@@ -1,21 +1,217 @@
 import Link from "next/link";
+import {
+  CalendarCheck,
+  ChartColumn,
+  Mic,
+  ShieldCheck,
+  Sparkles,
+  Database,
+} from "lucide-react";
+import { Section } from "@/components/landing/Section";
+import { PageBackground } from "@/components/ui/PageBackground";
+
+export const metadata = {
+  title: "RIQXA - AI voice receptionist",
+  description:
+    "A browser-based AI voice receptionist that answers questions, books real appointments and reports to an admin dashboard. Portfolio demo.",
+};
+
+const FEATURES = [
+  {
+    icon: Mic,
+    title: "Talk or type",
+    text: "Speak to it in your browser, or type if you prefer. No app to install, and typed mode works everywhere.",
+  },
+  {
+    icon: Sparkles,
+    title: "Answers from facts only",
+    text: "It answers from the business information it was given, and says so when it does not know.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Books real slots",
+    text: "Appointments come from a live database. A slot can only be booked once, even if two people try at the same time.",
+  },
+  {
+    icon: Database,
+    title: "Saved summaries",
+    text: "When a conversation ends, it is saved with a short summary, an outcome and a topic.",
+  },
+  {
+    icon: ChartColumn,
+    title: "Admin dashboard",
+    text: "Admins sign in to see conversations per day, top topics, transcripts and every booking.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Privacy first",
+    text: "Visitors give consent before starting. No audio is stored, and admin pages need a login.",
+  },
+];
+
+const STEPS = [
+  { title: "Say hello", text: "Accept the short consent note and tap the microphone." },
+  { title: "Ask or book", text: "Ask about hours, prices or services, or pick an open time and give your name." },
+  { title: "Get a confirmation", text: "The booking is saved in the database and shown on screen only after it really succeeds." },
+];
+
+const STACK = ["Next.js", "React", "Tailwind CSS", "FastAPI", "Supabase", "Google Gemini", "Web Speech API"];
+
+const FAQ = [
+  {
+    q: "Does it record my voice?",
+    a: "No audio is stored. Your browser turns speech into text using its own speech service, and only the text is sent to the server.",
+  },
+  {
+    q: "Which browsers support voice?",
+    a: "Desktop Chrome and Edge. Other browsers, including Firefox and Brave, use typed mode.",
+  },
+  {
+    q: "Is BrightPath Consulting a real business?",
+    a: "No. It is a made-up business used for this demo. Please do not enter real personal details.",
+  },
+  {
+    q: "Why was the first reply slow?",
+    a: "The demo runs on free hosting that goes to sleep when nobody uses it. The first request can take up to a minute to wake it.",
+  },
+  {
+    q: "Can the AI make mistakes?",
+    a: "Yes. That is why bookings are only confirmed by the database, never by the AI's own words.",
+  },
+];
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center gap-6 px-4 text-center">
-      <h1 className="font-heading text-4xl font-semibold text-fg">RIQXA</h1>
-      <p className="text-lg text-muted">
-        An AI voice receptionist. Ask questions, hear answers and book an appointment, all in your browser.
-      </p>
-      <Link
-        href="/demo"
-        className="inline-flex h-12 items-center justify-center rounded-control bg-primary px-6 font-medium text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
-      >
-        Try the voice demo
-      </Link>
-      <Link href="/privacy" className="text-sm text-link underline">
-        Privacy note
-      </Link>
-    </main>
+    <>
+      <PageBackground />
+      <div className="relative z-10">
+        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+          <Link href="/" className="font-heading text-xl font-semibold text-fg">
+            RIQXA
+          </Link>
+          <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium">
+            <a href="#features" className="hidden text-fg hover:underline sm:inline">Features</a>
+            <a href="#how-it-works" className="hidden text-fg hover:underline sm:inline">How it works</a>
+            <a href="#faq" className="hidden text-fg hover:underline sm:inline">FAQ</a>
+            <Link
+              href="/demo"
+              className="inline-flex h-10 items-center rounded-control bg-primary px-4 text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+            >
+              Try the demo
+            </Link>
+          </nav>
+        </header>
+
+        <main className="mx-auto max-w-6xl px-4 sm:px-6">
+          {/* Hero */}
+          <div className="grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-20">
+            <div>
+              <p className="text-sm font-medium text-muted">AI voice agent for small businesses</p>
+              <h1 className="mt-3 font-heading text-4xl font-semibold leading-tight text-fg sm:text-5xl">
+                A receptionist that answers, books and reports.
+              </h1>
+              <p className="mt-4 max-w-xl text-lg text-muted">
+                Ask a question out loud, hear the answer, and book a real appointment, all in your browser. An admin
+                dashboard shows what happened.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/demo"
+                  className="inline-flex h-12 items-center rounded-control bg-primary px-6 font-medium text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+                >
+                  Try the voice demo
+                </Link>
+                <Link
+                  href="/admin/login"
+                  className="inline-flex h-12 items-center rounded-control border border-line bg-card px-6 font-medium text-fg transition-colors hover:bg-card-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+                >
+                  Admin sign in
+                </Link>
+              </div>
+            </div>
+
+            {/* A sample conversation (static, for illustration) */}
+            <div
+              aria-label="Example conversation"
+              role="img"
+              className="rounded-card border border-line bg-card p-5 shadow-card"
+            >
+              <div className="flex flex-col gap-3 text-sm">
+                <p className="max-w-[85%] self-end rounded-2xl bg-primary px-4 py-2 text-white">
+                  Do you have anything on Monday morning?
+                </p>
+                <p className="max-w-[85%] rounded-2xl border border-line bg-card-alt px-4 py-2 text-fg">
+                  Yes, I have an Initial Consultation at 10:00 AM India time. Shall I book it?
+                </p>
+                <p className="max-w-[85%] self-end rounded-2xl bg-primary px-4 py-2 text-white">
+                  Please do. My name is Asha Rao.
+                </p>
+                <p className="max-w-[85%] rounded-2xl border border-line bg-card-alt px-4 py-2 text-fg">
+                  Done. Your Initial Consultation is booked for Monday at 10:00 AM.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <Section id="features" title="What it does" intro="Everything a small front desk does, without the waiting.">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {FEATURES.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="rounded-card border border-line bg-card p-5 shadow-card">
+                  <Icon className="size-6 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                  <h3 className="mt-3 font-heading text-lg font-semibold text-fg">{title}</h3>
+                  <p className="mt-1 text-sm text-muted">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section id="how-it-works" title="How it works">
+            <ol className="grid gap-4 md:grid-cols-3">
+              {STEPS.map((step, index) => (
+                <li key={step.title} className="rounded-card border border-line bg-card p-5 shadow-card">
+                  <span className="flex size-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-3 font-heading text-lg font-semibold text-fg">{step.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </Section>
+
+          <Section id="stack" title="Built with">
+            <ul className="flex flex-wrap gap-2">
+              {STACK.map((item) => (
+                <li key={item} className="rounded-full border border-line bg-card px-4 py-1.5 text-sm font-medium text-fg">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section id="faq" title="Questions">
+            <div className="flex max-w-3xl flex-col gap-3">
+              {FAQ.map(({ q, a }) => (
+                <details key={q} className="group rounded-card border border-line bg-card p-4 shadow-card">
+                  <summary className="cursor-pointer list-none font-medium text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                    {q}
+                  </summary>
+                  <p className="mt-2 text-sm text-muted">{a}</p>
+                </details>
+              ))}
+            </div>
+          </Section>
+        </main>
+
+        <footer className="mx-auto mt-6 max-w-6xl border-t border-line px-4 py-8 text-sm text-muted sm:px-6">
+          <p>RIQXA is a portfolio project. BrightPath Consulting is a fictional business.</p>
+          <p className="mt-2 flex flex-wrap gap-4">
+            <Link href="/privacy" className="text-link underline">Privacy note</Link>
+            <Link href="/demo" className="text-link underline">Voice demo</Link>
+            <Link href="/admin/login" className="text-link underline">Admin</Link>
+          </p>
+        </footer>
+      </div>
+    </>
   );
 }

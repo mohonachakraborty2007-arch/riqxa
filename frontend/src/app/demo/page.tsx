@@ -6,6 +6,7 @@ import { PhoneOff, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ErrorBanner } from "@/components/ui/ErrorBanner";
+import { PageBackground } from "@/components/ui/PageBackground";
 import { Modal } from "@/components/ui/Modal";
 import { Spinner } from "@/components/ui/Spinner";
 import { BookingCard } from "@/components/voice/BookingCard";
@@ -28,7 +29,9 @@ export default function DemoPage() {
   const busy = voice.status === "thinking";
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+    <>
+    <PageBackground />
+    <main className="relative z-10 mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
       <header className="mb-6 flex items-center justify-between gap-3">
         <Link href="/" className="font-heading text-lg font-semibold text-fg">
           RIQXA
@@ -103,7 +106,7 @@ export default function DemoPage() {
 
             <div aria-live="polite" className="flex flex-col gap-3">
               {voice.slowNotice && (
-                <Notice>Waking up the server, this can take up to a minute. Thanks for waiting.</Notice>
+                <Notice>Still working on it. If the server was asleep, this can take up to a minute.</Notice>
               )}
               {voice.problem && (
                 <ErrorBanner message={voice.problem.message} onRetry={voice.problem.canRetry ? voice.retry : undefined} />
@@ -149,5 +152,6 @@ export default function DemoPage() {
         </div>
       </Modal>
     </main>
+    </>
   );
 }
