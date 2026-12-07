@@ -8,6 +8,10 @@ import {
   Sparkles,
   Database,
 } from "lucide-react";
+import { ContactSection } from "@/components/landing/ContactSection";
+import { CtaSection } from "@/components/landing/CtaSection";
+import { FaqSection } from "@/components/landing/FaqSection";
+import { FeatureTabs } from "@/components/landing/FeatureTabs";
 import { HeroScene } from "@/components/landing/HeroScene";
 import { Section } from "@/components/landing/Section";
 import { PageBackground } from "@/components/ui/PageBackground";
@@ -83,6 +87,9 @@ const FAQ = [
 ];
 
 export default function HomePage() {
+  // Set NEXT_PUBLIC_CONTACT_EMAIL to show the contact section.
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "";
+
   return (
     <>
       <PageBackground />
@@ -105,6 +112,9 @@ export default function HomePage() {
               <a href="#features" className="hidden text-fg hover:underline sm:inline">Features</a>
               <a href="#how-it-works" className="hidden text-fg hover:underline sm:inline">How it works</a>
               <a href="#faq" className="hidden text-fg hover:underline sm:inline">FAQ</a>
+              {contactEmail && (
+                <a href="#contact" className="hidden text-fg hover:underline sm:inline">Contact</a>
+              )}
               <Link
                 href="/demo"
                 className="inline-flex h-10 items-center rounded-control bg-primary px-4 text-white shadow-glow transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
@@ -187,6 +197,10 @@ export default function HomePage() {
             </ul>
           </Section>
 
+          <Section id="closer-look" title="A closer look" intro="Three parts that work together.">
+            <FeatureTabs />
+          </Section>
+
           <Section id="how-it-works" title="How it works">
             <ol className="grid gap-4 md:grid-cols-3">
               {STEPS.map((step, index) => (
@@ -211,18 +225,11 @@ export default function HomePage() {
             </ul>
           </Section>
 
-          <Section id="faq" title="Questions">
-            <div className="flex max-w-3xl flex-col gap-3">
-              {FAQ.map(({ q, a }) => (
-                <details key={q} className="group rounded-card border border-line bg-card p-4 shadow-card">
-                  <summary className="cursor-pointer list-none font-medium text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
-                    {q}
-                  </summary>
-                  <p className="mt-2 text-sm text-muted">{a}</p>
-                </details>
-              ))}
-            </div>
-          </Section>
+          <FaqSection items={FAQ} />
+
+          {contactEmail && <ContactSection email={contactEmail} />}
+
+          <CtaSection />
         </main>
 
         <footer className="mx-auto mt-6 max-w-6xl border-t border-line px-4 py-8 text-sm text-muted sm:px-6">
