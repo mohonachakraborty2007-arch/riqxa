@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   CalendarCheck,
@@ -7,6 +8,7 @@ import {
   Sparkles,
   Database,
 } from "lucide-react";
+import { HeroScene } from "@/components/landing/HeroScene";
 import { Section } from "@/components/landing/Section";
 import { PageBackground } from "@/components/ui/PageBackground";
 
@@ -85,56 +87,76 @@ export default function HomePage() {
     <>
       <PageBackground />
       <div className="relative z-10">
-        <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link href="/" className="font-heading text-xl font-semibold text-fg">
-            RIQXA
-          </Link>
-          <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium">
-            <a href="#features" className="hidden text-fg hover:underline sm:inline">Features</a>
-            <a href="#how-it-works" className="hidden text-fg hover:underline sm:inline">How it works</a>
-            <a href="#faq" className="hidden text-fg hover:underline sm:inline">FAQ</a>
-            <Link
-              href="/demo"
-              className="inline-flex h-10 items-center rounded-control bg-primary px-4 text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
-            >
-              Try the demo
+        {/* Hero: a 3D corridor that follows the mouse, with the logo at the far end. */}
+        <div className="relative h-[100svh] min-h-[640px] overflow-hidden">
+          <HeroScene />
+          <div aria-hidden="true" className="riqxa-grain pointer-events-none absolute inset-0 opacity-[0.14]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-page via-page/80 to-transparent"
+          />
+
+          <header className="absolute inset-x-0 top-0 z-10 mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+            <Link href="/" className="flex items-center gap-2 font-heading text-xl font-semibold text-fg">
+              <Image src="/logo-small.png" alt="" width={32} height={32} className="size-8" />
+              RIQXA
             </Link>
-          </nav>
-        </header>
+            <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium">
+              <a href="#features" className="hidden text-fg hover:underline sm:inline">Features</a>
+              <a href="#how-it-works" className="hidden text-fg hover:underline sm:inline">How it works</a>
+              <a href="#faq" className="hidden text-fg hover:underline sm:inline">FAQ</a>
+              <Link
+                href="/demo"
+                className="inline-flex h-10 items-center rounded-control bg-primary px-4 text-white shadow-glow transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+              >
+                Try the demo
+              </Link>
+            </nav>
+          </header>
+
+          <p
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-6 top-20 z-10 hidden justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-muted md:flex"
+          >
+            <span>RIQXA / AI voice agent</span>
+            <span>[ answers · books · reports ]</span>
+            <span>BrightPath Consulting</span>
+          </p>
+
+          <div className="absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-3xl flex-col items-center px-4 pb-8 text-center sm:px-6 sm:pb-10">
+            <h1 className="font-heading text-3xl font-semibold leading-tight text-fg sm:text-4xl lg:text-5xl">
+              A receptionist that{" "}
+              <span className="bg-[image:var(--gradient)] bg-clip-text text-transparent">answers, books and reports.</span>
+            </h1>
+            <p className="mt-3 max-w-lg text-base text-muted">
+              Ask out loud, hear the answer and book a real appointment, all in your browser.
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/demo"
+                className="inline-flex h-12 items-center rounded-control bg-primary px-6 font-medium text-white shadow-glow transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+              >
+                Try the voice demo
+              </Link>
+              <Link
+                href="/admin/login"
+                className="inline-flex h-12 items-center rounded-control border border-line bg-card/70 px-6 font-medium text-fg backdrop-blur transition-colors hover:bg-card-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
+              >
+                Admin sign in
+              </Link>
+            </div>
+            <p aria-hidden="true" className="mt-6 hidden font-mono text-[11px] uppercase tracking-[0.18em] text-muted md:block">
+              Move your cursor to look around
+            </p>
+          </div>
+        </div>
 
         <main className="mx-auto max-w-6xl px-4 sm:px-6">
-          {/* Hero */}
-          <div className="grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-20">
-            <div>
-              <p className="text-sm font-medium text-muted">AI voice agent for small businesses</p>
-              <h1 className="mt-3 font-heading text-4xl font-semibold leading-tight text-fg sm:text-5xl">
-                A receptionist that answers, books and reports.
-              </h1>
-              <p className="mt-4 max-w-xl text-lg text-muted">
-                Ask a question out loud, hear the answer, and book a real appointment, all in your browser. An admin
-                dashboard shows what happened.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link
-                  href="/demo"
-                  className="inline-flex h-12 items-center rounded-control bg-primary px-6 font-medium text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
-                >
-                  Try the voice demo
-                </Link>
-                <Link
-                  href="/admin/login"
-                  className="inline-flex h-12 items-center rounded-control border border-line bg-card px-6 font-medium text-fg transition-colors hover:bg-card-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page"
-                >
-                  Admin sign in
-                </Link>
-              </div>
-            </div>
-
-            {/* A sample conversation (static, for illustration) */}
+          <Section id="example" title="See it in action" intro="A typical conversation, from question to confirmed booking.">
             <div
               aria-label="Example conversation"
               role="img"
-              className="rounded-card border border-line bg-card p-5 shadow-card"
+              className="mx-auto max-w-xl rounded-card border border-line bg-card/80 p-5 shadow-card backdrop-blur"
             >
               <div className="flex flex-col gap-3 text-sm">
                 <p className="max-w-[85%] self-end rounded-2xl bg-primary px-4 py-2 text-white">
@@ -151,12 +173,12 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-          </div>
+          </Section>
 
           <Section id="features" title="What it does" intro="Everything a small front desk does, without the waiting.">
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {FEATURES.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="rounded-card border border-line bg-card p-5 shadow-card">
+                <li key={title} className="rounded-card border border-line bg-card/80 p-5 shadow-card backdrop-blur transition hover:border-primary/60 hover:shadow-glow">
                   <Icon className="size-6 text-primary" strokeWidth={1.75} aria-hidden="true" />
                   <h3 className="mt-3 font-heading text-lg font-semibold text-fg">{title}</h3>
                   <p className="mt-1 text-sm text-muted">{text}</p>
