@@ -55,6 +55,9 @@ It is a solo project built with a ₹0 budget, using free tiers only.
     <td align="center"><b>Conversations</b><br><img src="docs/screenshots/conversations.png" alt="Conversations list" width="420"></td>
     <td align="center"><b>Appointments</b><br><img src="docs/screenshots/appointments.png" alt="Appointments list" width="420"></td>
   </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Admin login</b><br><img src="docs/screenshots/login.png" alt="Admin login page" width="420"></td>
+  </tr>
 </table>
 
 ## 🧩 How it works
