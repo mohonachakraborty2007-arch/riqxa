@@ -62,9 +62,9 @@ def _to_contents(history: list[dict]) -> list:
     ]
 
 
-def _call_gemini(contents: list):
+def _call_model(contents: list, model: str):
     return _client().models.generate_content(
-        model=settings.gemini_model,
+        model=model,
         contents=contents,
         config=types.GenerateContentConfig(
             system_instruction=build_system_prompt(),
@@ -74,6 +74,14 @@ def _call_gemini(contents: list):
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         ),
     )
+
+
+def _call_gemini(contents: list):
+    return _call_model(contents, settings.gemini_model)
+
+
+def _call_fallback(contents: list):
+    return _call_model(contents, settings.gemini_fallback_model)
 
 
 def _call_with_retry(contents: list):
@@ -87,7 +95,15 @@ def _call_with_retry(contents: list):
             if code in (429, 503) and attempt < len(RETRY_DELAYS):
                 time.sleep(RETRY_DELAYS[attempt])
                 continue
-            logger.exception("Gemini call failed")
+            if code in (429, 503) and settings.gemini_fallback_model:
+                # The main model is overloaded or out of quota, so try the backup model once.
+                logger.warning("Main model unavailable (%s). Trying %s", code, settings.gemini_fallback_model)
+                try:
+                    return _call_fallback(contents)
+                except Exception:
+                    logger.exception("Fallback Gemini call failed")
+            else:
+                logger.exception("Gemini call failed")
             if code == 429:
                 raise AppError(
                     429,

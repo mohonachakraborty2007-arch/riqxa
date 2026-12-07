@@ -6,6 +6,7 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = ""
     gemini_model: str = ""
+    gemini_fallback_model: str = ""  # optional: tried once when the main model is overloaded
     supabase_url: str = ""
     supabase_service_key: str = ""
     admin_emails: str = ""
